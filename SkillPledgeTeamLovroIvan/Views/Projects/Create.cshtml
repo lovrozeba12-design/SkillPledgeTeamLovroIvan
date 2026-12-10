@@ -1,0 +1,17 @@
+@model ProjectFormViewModel
+@{
+    ViewData["Title"] = "Post a project";
+}
+
+<h1>Post a project</h1>
+
+<form asp-controller="Projects" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <partial name="_ProjectForm" model="Model" />
+    <button type="submit" class="btn btn-primary">Post project</button>
+    <a class="btn btn-outline-secondary" asp-controller="Projects" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
