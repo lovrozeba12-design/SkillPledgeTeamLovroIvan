@@ -16,18 +16,18 @@ public static class DbSeeder
 
     private static readonly string[] SkillNames =
     [
-        "Web Development",
-        "Graphic Design",
-        "UI/UX Design",
-        "Data Analysis",
-        "Mobile App Development",
-        "Copywriting",
-        "Social Media",
-        "Photography",
-        "Video Editing",
-        "Translation",
-        "Event Planning",
-        "Research"
+        "Marketing",
+        "Business plan",
+        "Graphic design",
+        "UX design",
+        "Web development",
+        "Mobile development",
+        "Data analysis",
+        "Financial planning",
+        "Legal advice",
+        "Social media",
+        "Photography & video",
+        "Copywriting"
     ];
 
     public static async Task SeedAsync(
@@ -73,7 +73,7 @@ public static class DbSeeder
                 Description = "Build a student-led map that helps campus communities share surplus food safely and reduce waste.",
                 Deadline = DateTime.UtcNow.AddDays(75),
                 OwnerId = alex.Id,
-                SkillsNeeded = [skills["Web Development"], skills["UI/UX Design"], skills["Data Analysis"]]
+                SkillsNeeded = [skills["Web development"], skills["UX design"], skills["Data analysis"]]
             },
             new Project
             {
@@ -81,7 +81,7 @@ public static class DbSeeder
                 Description = "Create an accessible digital field guide documenting local river species and practical conservation actions.",
                 Deadline = DateTime.UtcNow.AddDays(110),
                 OwnerId = samira.Id,
-                SkillsNeeded = [skills["Research"], skills["Photography"], skills["Copywriting"]]
+                SkillsNeeded = [skills["Photography & video"], skills["Copywriting"], skills["Marketing"]]
             },
             new Project
             {
@@ -89,7 +89,7 @@ public static class DbSeeder
                 Description = "Develop a multilingual toolkit to help students assess housing accessibility and communicate accommodation needs.",
                 Deadline = DateTime.UtcNow.AddDays(90),
                 OwnerId = alex.Id,
-                SkillsNeeded = [skills["Graphic Design"], skills["Translation"], skills["Research"]]
+                SkillsNeeded = [skills["Graphic design"], skills["Legal advice"], skills["UX design"]]
             },
             new Project
             {
@@ -97,7 +97,7 @@ public static class DbSeeder
                 Description = "Organize peer-led workshops that share evidence-based wellbeing resources with international students.",
                 Deadline = DateTime.UtcNow.AddDays(60),
                 OwnerId = samira.Id,
-                SkillsNeeded = [skills["Event Planning"], skills["Social Media"], skills["Video Editing"]]
+                SkillsNeeded = [skills["Marketing"], skills["Social media"], skills["Photography & video"]]
             }
         };
         dbContext.Projects.AddRange(projects);
@@ -106,7 +106,7 @@ public static class DbSeeder
             {
                 Project = projects[0],
                 UserId = samira.Id,
-                Skill = skills["UI/UX Design"],
+                Skill = skills["UX design"],
                 Hours = 8,
                 Message = "I can help test early layouts with students."
             },
@@ -114,7 +114,7 @@ public static class DbSeeder
             {
                 Project = projects[1],
                 UserId = alex.Id,
-                Skill = skills["Photography"],
+                Skill = skills["Photography & video"],
                 Hours = 5,
                 Message = "Happy to contribute field photos for the guide."
             });
