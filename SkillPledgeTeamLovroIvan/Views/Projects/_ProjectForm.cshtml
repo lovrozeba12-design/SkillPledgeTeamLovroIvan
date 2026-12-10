@@ -1,0 +1,48 @@
+@model ProjectFormViewModel
+
+<input asp-for="Id" type="hidden" />
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Deadline" class="form-label"></label>
+    <input asp-for="Deadline" type="date" class="form-control" />
+    <span asp-validation-for="Deadline" class="text-danger"></span>
+</div>
+
+@if (ViewData["ShowStatus"] as bool? == true)
+{
+    <div class="mb-3">
+        <label asp-for="Status" class="form-label"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<ProjectStatus>()" class="form-select"></select>
+        <span asp-validation-for="Status" class="text-danger"></span>
+    </div>
+}
+
+<fieldset class="mb-3">
+    <legend class="col-form-label">Skills needed</legend>
+    @foreach (var skill in Model.AvailableSkills)
+    {
+        var skillId = int.Parse(skill.Value!);
+        <div class="form-check">
+            <input class="form-check-input"
+                   type="checkbox"
+                   name="SelectedSkillIds"
+                   id="skill-@skillId"
+                   value="@skillId"
+                   checked="@Model.SelectedSkillIds.Contains(skillId)" />
+            <label class="form-check-label" for="skill-@skillId">@skill.Text</label>
+        </div>
+    }
+    <span asp-validation-for="SelectedSkillIds" class="text-danger"></span>
+</fieldset>
