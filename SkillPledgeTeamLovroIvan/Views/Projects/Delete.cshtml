@@ -1,0 +1,14 @@
+@model SkillPledgeTeamLovroIvan.Models.Project
+@{
+    ViewData["Title"] = "Delete project";
+}
+
+<h1>Delete project</h1>
+
+<p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+<p class="text-muted">This project has @Model.Pledges.Count pledge(s). Deleting it will also delete its pledges.</p>
+
+<form asp-controller="Projects" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-outline-secondary" asp-controller="Projects" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+</form>
