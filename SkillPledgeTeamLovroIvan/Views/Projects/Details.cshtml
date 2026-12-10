@@ -1,0 +1,35 @@
+@model SkillPledgeTeamLovroIvan.Models.Project
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <h1>@Model.Title</h1>
+        <partial name="_StatusBadge" model="Model.Status" />
+    </div>
+
+    <p class="text-muted">Posted by @Model.Owner.UserName on @Model.CreatedAt.ToString("d")</p>
+    <p class="mb-4">@Model.Description</p>
+
+    <dl class="row">
+        <dt class="col-sm-3">Deadline</dt>
+        <dd class="col-sm-9">@Model.Deadline.ToString("d")</dd>
+        <dt class="col-sm-3">Skills needed</dt>
+        <dd class="col-sm-9">
+            @if (Model.SkillsNeeded.Count == 0)
+            {
+                <span>None listed</span>
+            }
+            else
+            {
+                @foreach (var skill in Model.SkillsNeeded.OrderBy(skill => skill.Name))
+                {
+                    <span class="badge text-bg-light border me-1 mb-1">@skill.Name</span>
+                }
+            }
+        </dd>
+    </dl>
+
+    <a class="btn btn-outline-secondary" asp-controller="Projects" asp-action="Index">Back to projects</a>
+</article>
